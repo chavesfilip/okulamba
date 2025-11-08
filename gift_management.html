@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Gestão de Presentes{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">Gestão da Lista de Presentes (Mock)</h1>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+    <!-- Estatísticas de Presentes -->
+    <div class="card">
+        <h3>Resumo Financeiro (Mock)</h3>
+        <div class="stat-box">
+            <div class="number">R$ {{ "%.2f"|format(total_arrecadado) }}</div>
+            <div class="label">Total Bruto Arrecadado</div>
+        </div>
+        <p style="margin-top: 15px;">Mock: A taxa de serviço (simulada) é aplicada automaticamente e varia de 1% a 3.89%.</p>
+        
+        <h3 style="margin-top: 20px;">Itens Sugeridos (Editável Mock)</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for item in suggested_items %}
+                <li style="padding: 5px 0; border-bottom: 1px dotted #eee;">{{ item.name }} (R$ {{ "%.2f"|format(item.value) }})</li>
+            {% endfor %}
+        </ul>
+        <p style="margin-top: 10px;">Mock: A edição de itens sugeridos não está implementada neste MVP.</p>
+    </div>
+
+    <!-- Lista de Presentes Recebidos -->
+    <div class="card">
+        <h3>Presentes Recebidos</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Doador</th>
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Valor Bruto</th>
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Valor Líquido</th>
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Mensagem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gift in gifts %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ gift.donor_name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">R$ {{ "%.2f"|format(gift.value) }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">R$ {{ "%.2f"|format(gift.net_value) }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ gift.message }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

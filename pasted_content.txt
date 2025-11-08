@@ -1,0 +1,57 @@
+Você é um desenvolvedor full-stack experiente. Sua tarefa é criar um protótipo completo e funcional de uma plataforma web similar ao iCasei.com.br, que é uma ferramenta para casais criarem sites personalizados de casamento. O protótipo deve incluir todas as funcionalidades principais listadas abaixo, implementado em HTML, CSS e JavaScript para o frontend, e Python (usando Flask) para o backend, com um banco de dados simples como SQLite para persistência de dados.
+Requisitos Gerais:
+
+O protótipo deve ser um MVP (Minimum Viable Product) auto-contido, rodável localmente sem dependências externas complexas (exceto bibliotecas padrão como Flask e SQLite).
+Use HTML5 e CSS3 para layouts responsivos e personalizáveis (inclua opções de temas básicos como cores e fontes).
+JavaScript (vanilla ou com bibliotecas leves como jQuery se necessário) para interações dinâmicas no frontend.
+Backend em Python com Flask para APIs (ex.: endpoints para RSVP, listas de presentes e autenticação simples).
+Inclua autenticação básica (login para casais) e dashboards para gerenciamento.
+O código deve ser organizado em pastas: /static para CSS/JS/imagens, /templates para HTML, app.py para o Flask app.
+Forneça o código completo em blocos separados (ex.: app.py, index.html, style.css, script.js, etc.).
+Inclua instruções passo a passo para: instalar dependências (pip install flask), rodar localmente (python app.py), testar funcionalidades e subir no GitHub (criar repo, git init, commit e push).
+Certifique-se de que o protótipo seja testável: inclua dados de exemplo (ex.: um casal fictício) e simule pagamentos (sem integração real, apenas mock).
+Evite cópias diretas do iCasei; foque em funcionalidades semelhantes de forma original.
+
+Funcionalidades Principais a Implementar (baseadas no iCasei):
+
+Criação e Personalização do Site:
+Página de registro/login para casais.
+Dashboard para casais personalizarem o site: escolha de layouts (pelo menos 3 templates premium simulados), upload de fotos (galeria), adição de texto (história do casal, save the date), mapa do evento (use Google Maps embed simples), playlist de músicas (embed de YouTube ou lista simples).
+Site gerado dinamicamente com URL única (ex.: localhost:5000/casal-nome).
+Álbum compartilhado onde convidados podem postar fotos (upload simples via form).
+
+Gerenciamento de Convidados (RSVP):
+Importação de lista de convidados (via CSV ou form manual).
+Confirmação de presença via formulário no site (online), com atualizações em tempo real no dashboard do casal (use AJAX para polling simples).
+Notificações mock (ex.: lista de confirmações visível no dashboard).
+Suporte para múltiplos eventos (ex.: casamento e chá de panela).
+
+Listas de Presentes:
+Criação de lista com foco em presentes em dinheiro (simule transferências via form, com taxas regressivas mock: ex.: 3.89% para valores baixos).
+Opções de itens sugeridos (lista editável).
+Dashboard para casais verem presentes recebidos (total, lista de doadores).
+Formulário para convidados doarem (mock: registre no DB sem pagamento real).
+
+Convites e Comunicação:
+Geração de convites digitais personalizáveis (HTML template exportável ou link compartilhável).
+Integração mock com WhatsApp/e-mail (botão que abre app de mensagem com texto pré-preenchido).
+Chat simples ou seção de mensagens para convidados enviarem recados.
+
+Planos de Assinatura:
+Simule planos (Basic gratuito com limitações, Classic e Black pagos mock): restrinja recursos baseados no plano (ex.: domínio personalizado só no Black).
+Página de upgrade com descrições (use session para simular assinatura).
+
+Outros Recursos:
+App mobile simulado: crie uma versão responsiva que funcione como PWA (Progressive Web App) para mobile.
+Segurança básica: validação de forms, proteção contra injeções SQL.
+Suporte e dicas: inclua uma seção de blog mock com artigos sobre planejamento de casamentos.
+
+
+Saída Esperada:
+
+Forneça todo o código em blocos de código formatados (use markdown com linguagem especificada, ex.: ```python:disable-run
+Inclua um README.md completo com: descrição do projeto, requisitos, instalação, como rodar, como testar cada funcionalidade, e passos para deploy no GitHub.
+Após o código, explique como testar: ex.: "Acesse localhost:5000, crie uma conta, personalize o site e invite convidados fictícios."
+Se houver limitações no protótipo (ex.: sem pagamentos reais), mencione-as.
+
+Desenvolva isso agora, passo a passo, e garanta que o código seja funcional e sem erros.

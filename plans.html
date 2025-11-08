@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Planos de Assinatura{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">Escolha o Seu Plano (Mock)</h1>
+
+<div class="dashboard-grid">
+    {% for key, plan in plans.items() %}
+    <div class="card" style="text-align: center;">
+        <h2>{{ plan.name }}</h2>
+        <p style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 10px 0;">{{ plan.price }}</p>
+        
+        <ul style="list-style: none; padding: 0; text-align: left; margin: 20px 0;">
+            {% for feature in plan.features %}
+                <li style="margin-bottom: 5px;"><i class="fas fa-check-circle" style="color: var(--success-color);"></i> {{ feature }}</li>
+            {% endfor %}
+            <li style="margin-top: 10px; font-style: italic;">Limitações: {{ plan.limitations }}</li>
+        </ul>
+        
+        {% if 'user_id' in session and session['user_id'] %}
+            <a href="{{ url_for('upgrade', plan_name=key) }}" class="btn" style="width: 100%;">
+                {% if key == 'basic' %}
+                    Manter Plano
+                {% else %}
+                    Fazer Upgrade (Mock)
+                {% endif %}
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn" style="width: 100%;">Começar com {{ plan.name }}</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

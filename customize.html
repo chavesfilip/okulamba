@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Personalizar Site{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <h2>Personalizar o Seu Site</h2>
+    {% if error %}
+        <p class="alert alert-error">{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Título do Site:</label>
+            <input type="text" id="title" name="title" value="{{ site_data.title }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="story">A Nossa História:</label>
+            <textarea id="story" name="story" rows="5">{{ site_data.story }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="theme">Escolha do Tema:</label>
+            <select id="theme" name="theme" required>
+                {% for key, theme in themes.items() %}
+                    <option value="{{ key }}" {% if key == site_data.theme %}selected{% endif %}>
+                        {{ theme.name }} (Cores: {{ theme.colors }})
+                        {% if key == 'premium' %} (Plano Black) {% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+            <small>O tema Premium só está disponível no Plano Black.</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="map_embed">Mapa do Evento (Código Embed do Google Maps):</label>
+            <textarea id="map_embed" name="map_embed" rows="3">{{ site_data.map_embed }}</textarea>
+            <small>Cole aqui o código iframe do Google Maps.</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="playlist_embed">Playlist de Músicas (Código Embed do YouTube/Spotify Mock):</label>
+            <textarea id="playlist_embed" name="playlist_embed" rows="3">{{ site_data.playlist_embed }}</textarea>
+            <small>Cole aqui o código iframe de uma playlist (Mock).</small>
+        </div>
+        
+        <button type="submit" class="btn">Guardar Alterações</button>
+    </form>
+</div>
+{% endblock %}

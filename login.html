@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Casamento MVP{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Login do Casal</h2>
+    {% if error %}
+        <p class="alert alert-error">{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Nome de Utilizador:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Palavra-passe:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn">Entrar</button>
+    </form>
+    <p style="margin-top: 15px; text-align: center;">Não tem conta? <a href="{{ url_for('register') }}">Registe-se aqui</a>.</p>
+</div>
+{% endblock %}

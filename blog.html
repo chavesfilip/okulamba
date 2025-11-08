@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Blog Mock - Casamento MVP{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">Blog (Mock)</h1>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr;">
+    {% for article in articles %}
+    <div class="card">
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.summary }}</p>
+        <a href="#" class="btn btn-secondary" style="margin-top: 10px;">Ler Artigo (Mock)</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

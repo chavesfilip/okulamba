@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ session['username'] }}{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">Dashboard de Gestão</h1>
+
+<div class="dashboard-grid">
+    <!-- Secção de Estatísticas -->
+    <div class="card">
+        <h3>Estatísticas Rápidas</h3>
+        <div style="display: flex; justify-content: space-around; text-align: center;">
+            <div class="stat-box">
+                <div class="number" id="rsvp-confirmed-count">{{ confirmados }}</div>
+                <div class="label">Convidados Confirmados</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">{{ pendentes }}</div>
+                <div class="label">Convidados Pendentes</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">R$ {{ "%.2f"|format(total_arrecadado) }}</div>
+                <div class="label">Total Arrecadado (Mock)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secção de Ações Rápidas -->
+    <div class="card">
+        <h3>Ações Rápidas</h3>
+        <p style="margin-bottom: 10px;">O seu site está ativo em: <a href="{{ site_link }}" target="_blank">{{ site_link }}</a></p>
+        <a href="{{ url_for('customize_site') }}" class="btn" style="width: 100%; margin-bottom: 10px;">Personalizar Site</a>
+        <a href="{{ url_for('rsvp_management') }}" class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;">Gerir RSVP</a>
+        <a href="{{ url_for('gift_management') }}" class="btn btn-secondary" style="width: 100%;">Gerir Presentes</a>
+    </div>
+    
+    <!-- Secção de Plano -->
+    <div class="card">
+        <h3>O Seu Plano</h3>
+        <p>Plano Atual: <strong>{{ current_plan.name }}</strong></p>
+        <p>Funcionalidades: {{ current_plan.features|join(', ') }}</p>
+        <p>Limitações: {{ current_plan.limitations }}</p>
+        <a href="{{ url_for('plans') }}" class="btn btn-secondary" style="width: 100%; margin-top: 15px;">Ver/Fazer Upgrade de Planos</a>
+    </div>
+</div>
+{% endblock %}

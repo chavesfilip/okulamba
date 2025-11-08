@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_data.title }}{% endblock %}
+
+{% block head %}
+<style>
+    /* Estilos específicos do tema */
+    .site-view {
+        background-color: {{ theme_data.colors.split(' e ')[1] }};
+        color: {{ theme_data.colors.split(' e ')[0] }};
+        font-family: {{ theme_data.font }};
+        padding: 40px;
+        border-radius: 10px;
+        margin-top: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .site-view h1, .site-view h2 {
+        color: {{ theme_data.colors.split(' e ')[0] }};
+    }
+    .site-view .btn {
+        background: {{ theme_data.colors.split(' e ')[0] }};
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="site-view">
+    <h1 style="text-align: center; margin-bottom: 20px;">{{ site_data.title }}</h1>
+    <p style="text-align: center; font-size: 1.2rem;">Bem-vindos ao nosso site de casamento!</p>
+
+    <!-- Secção: A Nossa História -->
+    <div class="site-section">
+        <h2>A Nossa História</h2>
+        <p style="text-align: justify;">{{ site_data.story }}</p>
+    </div>
+
+    <!-- Secção: Detalhes do Evento (Mapa) -->
+    <div class="site-section">
+        <h2>Detalhes do Evento</h2>
+        <div class="map-embed">
+            {% if site_data.map_embed %}
+                {{ site_data.map_embed | safe }}
+            {% else %}
+                <p>Mapa do evento não configurado.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Secção: RSVP -->
+    <div class="site-section">
+        <h2>Confirmação de Presença (RSVP)</h2>
+        <form method="POST" action="{{ url_for('guest_rsvp', site_url=user.site_url) }}" style="max-width: 400px; margin: 0 auto;">
+            <div class="form-group">
+                <label for="rsvp_name">Seu Nome Completo:</label>
+                <input type="text" id="rsvp_name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="rsvp_guests">Nº de Pessoas (incluindo você):</label>
+                <input type="number" id="rsvp_guests" name="guests" value="1" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Presença:</label>
+                <input type="radio" id="confirmado" name="status" value="Confirmado" required>
+                <label for="confirmado">Confirmado</label>
+                <input type="radio" id="nao_confirmado" name="status" value="Não Confirmado">
+                <label for="nao_confirmado">Não Confirmado</label>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Enviar Confirmação</button>
+        </form>
+    </div>
+
+    <!-- Secção: Lista de Presentes -->
+    <div class="site-section">
+        <h2>Lista de Presentes (Mock)</h2>
+        <p style="text-align: center;">A sua presença é o nosso maior presente, mas se quiser contribuir para a nossa lua de mel, agradecemos!</p>
+        <form method="POST" action="{{ url_for('guest_donate', site_url=user.site_url) }}" style="max-width: 400px; margin: 20px auto;">
+            <div class="form-group">
+                <label for="donor_name">Seu Nome:</label>
+                <input type="text" id="donor_name" name="donor_name" required>
+            </div>
+            <div class="form-group">
+                <label for="gift_value">Valor da Doação (R$):</label>
+                <input type="number" id="gift_value" name="gift_value" min="1" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="gift_message">Mensagem:</label>
+                <textarea id="gift_message" name="gift_message" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Doar (Mock)</button>
+        </form>
+    </div>
+
+    <!-- Secção: Álbum de Fotos -->
+    <div class="site-section">
+        <h2>Álbum de Fotos</h2>
+        <div class="photo-gallery">
+            {% for photo in photos %}
+                <img src="{{ url_for('static', filename='mock_photo.jpg') }}" alt="{{ photo.caption }}" title="{{ photo.caption }}">
+            {% endfor %}
+        </div>
+        
+        <h3 style="margin-top: 20px; text-align: center;">Álbum Compartilhado (Convidados)</h3>
+        <form method="POST" action="{{ url_for('upload_photo', site_url=user.site_url) }}" enctype="multipart/form-data" style="max-width: 400px; margin: 10px auto;">
+            <div class="form-group">
+                <label for="photo">Selecione a Foto (Mock):</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label for="caption">Legenda:</label>
+                <input type="text" id="caption" name="caption">
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Enviar Foto (Mock)</button>
+        </form>
+    </div>
+
+    <!-- Secção: Playlist -->
+    <div class="site-section">
+        <h2>Nossa Playlist</h2>
+        <div class="playlist-embed">
+            {% if site_data.playlist_embed %}
+                {{ site_data.playlist_embed | safe }}
+            {% else %}
+                <p>Playlist não configurada.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Secção: Chat Simples -->
+    <div class="site-section">
+        <h2>Deixe uma Mensagem</h2>
+        <div class="messages-list" style="max-height: 200px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
+            {% for message in messages %}
+                <p><strong>{{ message.sender_name }}:</strong> {{ message.message_text }} <small>({{ message.timestamp }})</small></p>
+            {% endfor %}
+        </div>
+        <form method="POST" action="{{ url_for('send_message', site_url=user.site_url) }}" style="max-width: 400px; margin: 0 auto;">
+            <div class="form-group">
+                <label for="sender_name">Seu Nome:</label>
+                <input type="text" id="sender_name" name="sender_name" required>
+            </div>
+            <div class="form-group">
+                <label for="message_text">Mensagem:</label>
+                <textarea id="message_text" name="message_text" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Enviar Mensagem</button>
+        </form>
+    </div>
+    
+    <!-- Secção: Convite Digital e Comunicação -->
+    <div class="site-section" style="text-align: center;">
+        <h2>Convite Digital</h2>
+        <p>Partilhe o nosso site com os seus amigos e familiares:</p>
+        <a href="whatsapp://send?text=Veja o nosso site de casamento: {{ url_for('site_view', site_url=user.site_url, _external=True) }}" class="btn" style="background-color: #25D366; margin-right: 10px;">
+            <i class="fab fa-whatsapp"></i> Partilhar no WhatsApp (Mock)
+        </a>
+        <a href="mailto:?subject=O nosso site de casamento&body=Veja o nosso site de casamento: {{ url_for('site_view', site_url=user.site_url, _external=True) }}" class="btn" style="background-color: #D44638;">
+            <i class="fas fa-envelope"></i> Enviar por E-mail (Mock)
+        </a>
+        <p style="margin-top: 15px;">Mock: O convite digital é o próprio link do site.</p>
+    </div>
+</div>
+{% endblock %}
